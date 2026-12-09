@@ -112,6 +112,8 @@ st.markdown("""
     [data-testid="stChatMessage"] [data-testid="stCode"] { border-radius: 10px; border: 1px solid var(--rule); border-left: 4px solid var(--brand); }
     [data-testid="stExpander"] { border: 1px solid var(--rule); border-radius: 10px; background:#fff; }
     [data-testid="stExpander"] summary { font-weight: 700; }
+    [data-testid="stBottomBlockContainer"] { max-width: 1040px; margin: 0 auto; padding-left: 5rem; padding-right: 5rem; padding-bottom: 1.5rem; }
+    @media (max-width: 800px) { [data-testid="stBottomBlockContainer"] { padding-left: 1rem; padding-right: 1rem; } }
     [data-testid="stChatInput"] { border: 1px solid #cdd6e4; border-radius: 14px; background:#fff; box-shadow: 0 8px 30px -12px rgba(15,40,100,0.25); }
     [data-testid="stChatInput"] textarea { color: var(--navy) !important; font-family:'Manrope',sans-serif; }
     [data-testid="stChatInput"] textarea::placeholder { color:#7d8ca3 !important; }
@@ -385,7 +387,7 @@ def render_sidebar():
 
 def render_main():
     # Top bar: brand on the left, connection status and tools on the right
-    top_col1, top_col2, top_col3, top_col4 = st.columns([3, 3, 1.3, 1.5])
+    top_col1, top_col2, top_col3, top_col5, top_col4 = st.columns([2.6, 2.8, 1.3, 1.2, 1.5])
     cur_db = re.sub(r"^[^\w]+", "", st.session_state.get("db_type") or "No database")
     cur_model = st.session_state.get("selected_model", "openai/gpt-oss-20b").split("/")[-1]
     with top_col1:
@@ -399,6 +401,21 @@ def render_main():
                 st.write(st.session_state.db.get_usable_table_names())
             else:
                 st.write("No database connected.")
+    with top_col5:
+        with st.popover("Speak", help="Speak your question"):
+            st.markdown("##### Speak your question")
+            st.caption("Groq Whisper will transcribe and auto-run:")
+            audio_val = st.audio_input("Record audio", label_visibility="collapsed")
+            if audio_val:
+                s_key = get_server_api_key()
+                u_key = st.session_state.get("custom_groq_key", "").strip()
+                active_key = u_key or s_key
+                if active_key:
+                    with st.spinner("Transcribing with Groq Whisper..."):
+                        transcription = transcribe_audio(audio_val.read(), active_key)
+                        if transcription:
+                            st.session_state.pending_voice_prompt = transcription
+                            st.rerun()
     with top_col4:
         if st.button("Clear chat", use_container_width=True):
             reset_chat()
@@ -527,27 +544,8 @@ def render_main():
                 with st.chat_message("user", avatar=None):
                     st.markdown(message.content)
 
-    # UNIFIED CHAT INPUT BAR: Text input + Microphone in ONE visual container
-    prompt_col, mic_col = st.columns([9, 2])
-    
-    with prompt_col:
-        prompt = st.chat_input("Ask a question, e.g. show average marks per course as a bar chart")
-
-    with mic_col:
-        with st.popover("Speak", help="Speak your question"):
-            st.markdown("##### Speak your question")
-            st.caption("Groq Whisper will transcribe and auto-run:")
-            audio_val = st.audio_input("Record audio", label_visibility="collapsed")
-            if audio_val:
-                s_key = get_server_api_key()
-                u_key = st.session_state.get("custom_groq_key", "").strip()
-                active_key = u_key or s_key
-                if active_key:
-                    with st.spinner("Transcribing with Groq Whisper..."):
-                        transcription = transcribe_audio(audio_val.read(), active_key)
-                        if transcription:
-                            st.session_state.pending_voice_prompt = transcription
-                            st.rerun()
+    # Chat input sits at the root so Streamlit pins it to the bottom of the page, full width.
+    prompt = st.chat_input("Ask a question, e.g. show average marks per course as a bar chart")
 
     # If voice was recorded, process immediately
     if st.session_state.pending_voice_prompt:
