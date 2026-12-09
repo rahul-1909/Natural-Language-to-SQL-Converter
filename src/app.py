@@ -138,6 +138,16 @@ st.markdown("""
     .stApp { background: radial-gradient(900px 380px at 50% -140px, rgba(76,201,240,0.09), transparent 70%), #0b0f14; }
     code, pre, .stCode { font-family: 'JetBrains Mono', monospace !important; }
     .stButton > button[kind="primary"] { background: #4cc9f0; color: #0b0f14; border: none; font-weight: 600; }
+    [data-testid="stHeader"] { background: transparent; }
+    code { background: rgba(76,201,240,0.12) !important; color: #9be4f7 !important; }
+    [data-testid="stChatInput"] textarea::placeholder { color: #7f90a5 !important; }
+    [data-testid="stHeader"] * { color: #8b9bb0 !important; }
+    [data-testid="stSidebar"] * { color: #d6e0ea; }
+    .stButton > button, .stDownloadButton > button, [data-testid="stPopover"] button, [data-testid="stExpander"] summary {
+        background: #111821 !important; color: #e6edf3 !important; border: 1px solid rgba(120,160,200,0.22) !important; border-radius: 10px !important;
+    }
+    .stButton > button:hover { border-color: #4cc9f0 !important; color: #4cc9f0 !important; }
+    [data-testid="stChatInput"] textarea, [data-testid="stChatInput"] div { color: #e6edf3 !important; }
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
 </style>
