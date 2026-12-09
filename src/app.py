@@ -36,7 +36,7 @@ st.set_page_config(
 # Seamless ChatGPT / Claude Styling
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
     
     html, body, [class*="css"] {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -50,7 +50,7 @@ st.markdown("""
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(255, 255, 255, 0.12);
         padding: 5px 14px;
-        border-radius: 20px;
+        border-radius: 8px;
         font-size: 0.84rem;
         font-weight: 500;
         color: #e5e7eb;
@@ -59,11 +59,11 @@ st.markdown("""
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: rgba(16, 185, 129, 0.12);
-        border: 1px solid rgba(16, 185, 129, 0.3);
-        color: #34d399;
+        background: rgba(76, 201, 240, 0.10);
+        border: 1px solid rgba(76, 201, 240, 0.32);
+        color: #4cc9f0;
         padding: 5px 14px;
-        border-radius: 20px;
+        border-radius: 8px;
         font-size: 0.84rem;
         font-weight: 500;
     }
@@ -81,32 +81,32 @@ st.markdown("""
         margin-bottom: 6px;
     }
     .hero-title {
-        font-size: 2.2rem;
-        font-weight: 700;
+        font-size: 2.4rem;
+        font-weight: 600;
         color: #ffffff;
         margin-bottom: 6px;
         letter-spacing: -0.02em;
     }
     .hero-subtitle {
         font-size: 1rem;
-        color: #9ca3af;
+        color: #8b9bb0;
         line-height: 1.5;
         margin-bottom: 20px;
     }
     
     /* Sidebar Styling */
     [data-testid="stSidebar"] {
-        background-color: #171717;
-        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        background-color: #0d131b;
+        border-right: 1px solid rgba(120, 160, 200, 0.14);
     }
     
     /* UNIFIED PROMPT BAR: Merge chat input & microphone into ONE seamless container */
     div[data-testid="stHorizontalBlock"]:has([data-testid="stChatInput"]) {
         display: flex !important;
         align-items: center !important;
-        background: #212121 !important;
-        border: 1px solid rgba(255, 255, 255, 0.18) !important;
-        border-radius: 28px !important;
+        background: #111821 !important;
+        border: 1px solid rgba(120, 160, 200, 0.28) !important;
+        border-radius: 14px !important;
         padding: 2px 10px 2px 4px !important;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
         margin-top: 10px !important;
@@ -123,7 +123,7 @@ st.markdown("""
     div[data-testid="stHorizontalBlock"]:has([data-testid="stChatInput"]) button[kind="secondary"] {
         border: none !important;
         background: transparent !important;
-        color: #9ca3af !important;
+        color: #8b9bb0 !important;
         font-size: 1.15rem !important;
         padding: 4px 8px !important;
         border-radius: 50% !important;
@@ -135,6 +135,9 @@ st.markdown("""
         background: rgba(255, 255, 255, 0.1) !important;
     }
     
+    .stApp { background: radial-gradient(900px 380px at 50% -140px, rgba(76,201,240,0.09), transparent 70%), #0b0f14; }
+    code, pre, .stCode { font-family: 'JetBrains Mono', monospace !important; }
+    .stButton > button[kind="primary"] { background: #4cc9f0; color: #0b0f14; border: none; font-weight: 600; }
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
 </style>
