@@ -106,6 +106,9 @@ st.markdown("""
 
     /* Conversation */
     [data-testid="stChatMessage"] { background: transparent; padding: 0.5rem 0; }
+    [data-testid="stChatMessageAvatarUser"] { background: var(--navy) !important; }
+    [data-testid="stChatMessageAvatarAssistant"] { background: var(--brand) !important; }
+    [data-testid="stChatMessageAvatarUser"] *, [data-testid="stChatMessageAvatarAssistant"] * { color: #fff !important; }
     [data-testid="stChatMessage"] [data-testid="stCode"] { border-radius: 10px; border: 1px solid var(--rule); border-left: 4px solid var(--brand); }
     [data-testid="stExpander"] { border: 1px solid var(--rule); border-radius: 10px; background:#fff; }
     [data-testid="stExpander"] summary { font-weight: 700; }
@@ -174,11 +177,11 @@ def process_user_prompt(prompt):
     active_key = user_key or server_key
 
     if not active_key:
-        st.error("No Groq API key found. Add one under Model and API key in the sidebar.")
+        st.toast("No Groq API key found. Add one under Model and API key in the sidebar.", icon="⚠️")
         return
 
     if not st.session_state.db:
-        st.warning("Pick or connect a database in the sidebar first.")
+        st.toast("Pick or connect a database in the sidebar first.", icon="⚠️")
         return
 
     st.session_state.chat_history.append(HumanMessage(content=prompt))
@@ -270,7 +273,8 @@ def render_sidebar():
         "Choose Data Source:",
         source_options,
         index=current_index,
-        label_visibility="collapsed"
+        label_visibility="collapsed",
+        format_func=lambda o: re.sub(r"^[^\w]+", "", o)
     )
     
     if chosen_source != st.session_state.get("source_mode"):
@@ -292,13 +296,13 @@ def render_sidebar():
 
     # Contextual controls for Upload or MySQL
     if chosen_source == "🎓 Student DB (Instant Demo)":
-        st.caption("🟢 Pre-loaded with `students`, `courses`, and `marks`.")
+        st.caption("Includes the tables `students`, `courses` and `marks`.")
 
     elif chosen_source == "👕 Clothing DB (Instant Demo)":
-        st.caption("🟢 Pre-loaded with `t_shirts` and `discounts`.")
+        st.caption("Includes the tables `t_shirts` and `discounts`.")
 
     elif chosen_source == "📁 Upload CSV / SQLite":
-        st.caption("Drag & drop any CSV or SQLite database:")
+        st.caption("Upload a CSV or SQLite file to query it.")
         uploaded_file = st.file_uploader("Upload dataset", type=["csv", "db", "sqlite"], label_visibility="collapsed")
         if uploaded_file:
             if uploaded_file.name.endswith(".csv"):
