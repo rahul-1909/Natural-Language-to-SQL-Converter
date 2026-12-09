@@ -33,71 +33,87 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# QueryAI visual system: a query desk. Pale graph-paper ground, ink text,
-# and one marker-yellow highlight reserved for the SQL translation.
+# QueryAI visual system: clean enterprise product site (white, navy, one brand blue).
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Martian+Mono:wght@400;500&display=swap');
-    :root { --ink:#0e1a2b; --ink-2:#4a5a70; --paper:#f5f7f9; --rule:#d5dce4; --marker:#ffe14d; --marker-soft:#fff6c2; --blue:#1f4bd8; }
-    html, body, [class*="css"], .stApp { font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: var(--ink); }
-    .stApp { background-color: var(--paper);
-        background-image: radial-gradient(circle, #cfd7e0 1px, transparent 1.2px); background-size: 22px 22px; }
-    [data-testid="stHeader"] { background: transparent; }
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+    :root { --navy:#0b1f3a; --brand:#2f5bff; --brand-d:#1e43d6; --soft:#eef2ff; --surface:#f6f8fc; --rule:#e3e8f0; --muted:#5b6b82; --good:#12a174; }
+    html, body, [class*="css"], .stApp { font-family: 'Manrope', system-ui, sans-serif; color: var(--navy); }
+    .stApp { background: #fff; }
+    [data-testid="stHeader"] { background: rgba(255,255,255,0.9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
     #MainMenu, footer { visibility: hidden; }
-    code, pre, kbd, samp, [data-testid="stCode"] * { font-family: 'Martian Mono', ui-monospace, monospace !important; font-size: 0.82rem; }
-    .block-container { max-width: 880px; padding-top: 2.2rem; }
+    code, pre, kbd, samp, [data-testid="stCode"] * { font-family: 'JetBrains Mono', ui-monospace, monospace !important; font-size: 0.82rem; }
+    .block-container { max-width: 1040px; padding-top: 3.6rem; padding-bottom: 10rem; }
 
     /* Sidebar */
-    [data-testid="stSidebar"] { background: #eef1f4; border-right: 1px solid var(--rule); }
-    [data-testid="stSidebar"] h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0; }
-    [data-testid="stSidebar"] h5 { font-size: 0.95rem; font-weight: 600; margin: 0.4rem 0 0.2rem; }
+    [data-testid="stSidebar"] { background: var(--surface); border-right: 1px solid var(--rule); }
+    [data-testid="stSidebar"] * { color: var(--navy); }
+    [data-testid="stSidebar"] h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0; }
+    [data-testid="stSidebar"] h5 { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin: 0.4rem 0 0.2rem; }
     [data-testid="stSidebar"] hr { border-color: var(--rule); margin: 1rem 0; }
 
-    /* Status line above the conversation */
-    .status-line { display:flex; gap:18px; align-items:baseline; font-size:0.9rem; color: var(--ink-2); }
-    .status-line b { color: var(--ink); font-weight: 600; }
-    .model-badge, .db-badge { display:inline; padding:0; border:none; background:none; font-size:0.9rem; border-radius:0; color: var(--ink-2); }
-    .db-badge { color: var(--ink); font-weight: 600; border-bottom: 3px solid var(--marker); }
+    /* Top bar */
+    .topbar { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.2rem; letter-spacing:-0.02em; }
+    .logo { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,#4a73ff,#1e43d6); color:#fff; display:grid; place-items:center; font-weight:800; font-size:1rem; }
+    .status-line { display:flex; gap:10px; align-items:center; justify-content:flex-end; font-size:0.85rem; }
+    .db-badge, .model-badge { display:inline-block; padding:5px 12px; border-radius:999px; border:1px solid var(--rule); background:#fff; font-size:0.82rem; color:var(--muted); font-weight:600; }
+    .db-badge { background: var(--soft); color: var(--brand-d); border-color:#d6defc; }
 
-    /* Hero: the translation is the headline */
-    .hero { padding: 2.4rem 0 1.4rem; }
-    .hero h1 { font-size: 3.1rem; line-height: 1.02; font-weight: 700; letter-spacing: -0.04em; margin: 0 0 1rem; padding: 0; }
-    .hero p { font-size: 1.1rem; line-height: 1.55; color: var(--ink-2); max-width: 34rem; margin: 0 0 1.6rem; }
-    .xlate { border: 2px solid var(--ink); background: #fff; border-radius: 6px; max-width: 40rem; }
-    .xlate .q { padding: 14px 18px; font-size: 1.15rem; font-weight: 500; border-bottom: 2px solid var(--ink); }
-    .xlate .sql { padding: 14px 18px; font-family: 'Martian Mono', monospace; font-size: 0.8rem; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
-    .xlate .sql mark { background: var(--marker); color: var(--ink); padding: 1px 3px; border-radius: 2px; }
-    .ask-label { margin: 2rem 0 0.4rem; font-size: 1rem; font-weight: 600; }
+    /* Hero */
+    .hero { padding: 3.2rem 0 1rem; text-align: center; }
+    .hero h1 { font-size: 3.4rem; line-height: 1.08; font-weight: 800; letter-spacing: -0.035em; margin: 0 auto 1.1rem; padding: 0; max-width: 780px; }
+    .hero p { font-size: 1.15rem; line-height: 1.6; color: var(--muted); max-width: 600px; margin: 0 auto 2rem; }
+    .pills { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom: 2.4rem; }
+    .pill { font-size:0.85rem; font-weight:600; color: var(--brand-d); background: var(--soft); border-radius:999px; padding:6px 14px; }
 
-    /* Starter questions: plain ruled rows, not cards */
-    .st-key-starters .stButton > button { width: 100%; justify-content: flex-start; text-align: left; background: transparent !important;
-        border: none !important; border-bottom: 1px solid var(--rule) !important; border-radius: 0 !important; padding: 14px 4px; color: var(--ink) !important; }
-    .st-key-starters .stButton > button > div, .st-key-starters [data-testid="stMarkdownContainer"] { width: 100%; justify-content: flex-start !important; text-align: left !important; }
-    .st-key-starters .stButton > button p { text-align: left; font-size: 1.02rem; margin: 0; }
-    .st-key-starters .stButton > button p strong { font-weight: 600; }
-    .st-key-starters .stButton > button p em { font-style: normal; color: var(--ink-2); font-size: 0.9rem; }
-    .st-key-starters .stButton > button:hover { background: var(--marker-soft) !important; color: var(--ink) !important; }
+    /* Product window */
+    .window { max-width: 760px; margin: 0 auto; text-align:left; background:#fff; border:1px solid var(--rule); border-radius:16px; box-shadow: 0 24px 60px -20px rgba(15,40,100,0.25), 0 2px 6px rgba(15,40,100,0.06); overflow:hidden; }
+    .win-bar { display:flex; gap:6px; align-items:center; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--rule); }
+    .win-bar i { width:10px; height:10px; border-radius:50%; background:#d5dbe6; display:block; }
+    .win-bar span { margin-left:10px; font-size:0.78rem; color:var(--muted); font-weight:600; }
+    .win-body { padding: 20px 22px 22px; }
+    .bubble { display:inline-block; background: var(--brand); color:#fff; padding:10px 16px; border-radius:14px 14px 4px 14px; font-weight:600; font-size:0.98rem; margin-left:auto; }
+    .bubble-row { display:flex; justify-content:flex-end; margin-bottom:14px; }
+    .sqlbox { background:#0f1b30; color:#d8e2f5; border-radius:10px; padding:14px 16px; font-family:'JetBrains Mono',monospace; font-size:0.8rem; line-height:1.75; white-space:pre-wrap; margin-bottom:12px; }
+    .sqlbox b { color:#7fa2ff; font-weight:500; }
+    .restable { width:100%; border-collapse:collapse; font-size:0.88rem; }
+    .restable th { text-align:left; color:var(--muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--rule); background:var(--surface); }
+    .restable td { padding:8px 10px; border-bottom:1px solid var(--rule); }
+
+    .section-h { text-align:center; font-size:1.7rem; font-weight:800; letter-spacing:-0.025em; margin: 4rem 0 0.4rem; }
+    .section-s { text-align:center; color: var(--muted); margin-bottom: 1.6rem; }
+
+    /* Starter cards */
+    .st-key-starters .stButton > button { width:100%; min-height: 112px; justify-content:flex-start; align-items:flex-start; text-align:left; background:#fff !important;
+        border:1px solid var(--rule) !important; border-radius:14px !important; padding:18px 20px; box-shadow: 0 1px 2px rgba(15,40,100,0.05); transition: box-shadow .15s, border-color .15s, transform .15s; }
+    .st-key-starters .stButton > button > div, .st-key-starters [data-testid="stMarkdownContainer"] { width:100%; justify-content:flex-start !important; text-align:left !important; }
+    .st-key-starters .stButton > button p { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; text-align:left; margin:0; font-size:0.95rem; line-height:1.5; color:var(--muted); }
+    .st-key-starters .stButton > button p strong { display:block; color:var(--navy); font-size:1.05rem; font-weight:700; margin-bottom:4px; }
+    .st-key-starters .stButton > button p em { font-style:normal; }
+    .st-key-starters .stButton > button:hover { border-color:#b8c7ff !important; box-shadow: 0 10px 28px -12px rgba(47,91,255,0.35); transform: translateY(-2px); color: var(--navy) !important; background:#fff !important; }
+
+    /* Feature row */
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:1rem; }
+    .feat { padding:22px; border-radius:14px; background:var(--surface); }
+    .feat .ic { width:38px; height:38px; border-radius:10px; background:var(--soft); color:var(--brand-d); display:grid; place-items:center; font-weight:800; margin-bottom:12px; }
+    .feat h4 { margin:0 0 6px; font-size:1.05rem; font-weight:700; }
+    .feat p { margin:0; color:var(--muted); font-size:0.92rem; line-height:1.55; }
+    @media (max-width: 800px) { .features { grid-template-columns:1fr; } .hero h1 { font-size:2.3rem; } }
 
     /* Buttons */
-    .stButton > button, .stDownloadButton > button, [data-testid="stPopover"] > div > button {
-        background: #fff !important; color: var(--ink) !important; border: 2px solid var(--ink) !important; border-radius: 6px !important; font-weight: 600; box-shadow: none; }
-    .stButton > button:hover, [data-testid="stPopover"] > div > button:hover { background: var(--marker) !important; border-color: var(--ink) !important; color: var(--ink) !important; }
-    .st-key-starters .stButton > button { border: none !important; border-bottom: 1px solid var(--rule) !important; background: transparent !important; }
+    .stButton > button, .stDownloadButton > button, [data-testid="stPopover"] > div > button { background:#fff !important; color:var(--navy) !important; border:1px solid #cdd6e4 !important; border-radius:10px !important; font-weight:700; box-shadow:none; }
+    .stButton > button:hover, [data-testid="stPopover"] > div > button:hover { border-color: var(--brand) !important; color: var(--brand) !important; }
 
     /* Conversation */
-    [data-testid="stChatMessage"] { background: transparent; padding: 0.4rem 0; }
-    [data-testid="stChatMessage"] [data-testid="stCode"] { border-left: 6px solid var(--marker); border-radius: 4px; background: #fff; }
-    [data-testid="stExpander"] { border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
-    [data-testid="stExpander"] summary { font-weight: 600; }
-
-    /* Prompt bar */
-    [data-testid="stChatInput"] { border: 2px solid var(--ink); border-radius: 6px; background: #fff; }
-    [data-testid="stChatInput"] textarea { color: var(--ink) !important; font-family: 'Bricolage Grotesque', sans-serif; }
-    [data-testid="stChatInput"] textarea::placeholder { color: #6c7b90 !important; }
-    textarea:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 2px; }
-    code { background: var(--marker-soft) !important; color: var(--ink) !important; }
-    [data-testid="stSidebar"] * { color: var(--ink); }
-    @media (max-width: 640px) { .hero h1 { font-size: 2.2rem; } }
+    [data-testid="stChatMessage"] { background: transparent; padding: 0.5rem 0; }
+    [data-testid="stChatMessage"] [data-testid="stCode"] { border-radius: 10px; border: 1px solid var(--rule); border-left: 4px solid var(--brand); }
+    [data-testid="stExpander"] { border: 1px solid var(--rule); border-radius: 10px; background:#fff; }
+    [data-testid="stExpander"] summary { font-weight: 700; }
+    [data-testid="stChatInput"] { border: 1px solid #cdd6e4; border-radius: 14px; background:#fff; box-shadow: 0 8px 30px -12px rgba(15,40,100,0.25); }
+    [data-testid="stChatInput"] textarea { color: var(--navy) !important; font-family:'Manrope',sans-serif; }
+    [data-testid="stChatInput"] textarea::placeholder { color:#7d8ca3 !important; }
+    code { background: var(--soft) !important; color: var(--brand-d) !important; }
+    textarea:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid #9db4ff !important; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 """, unsafe_allow_html=True)
@@ -364,48 +380,60 @@ def render_sidebar():
             st.text_input("Groq API Key", type="password", placeholder="gsk_...", key="custom_groq_key", help="Free key from console.groq.com")
 
 def render_main():
-    # Top Bar Header
-    top_col1, top_col2 = st.columns([4, 2])
+    # Top bar: brand on the left, connection status and tools on the right
+    top_col1, top_col2, top_col3, top_col4 = st.columns([3, 3, 1.3, 1.5])
+    cur_db = re.sub(r"^[^\w]+", "", st.session_state.get("db_type") or "No database")
+    cur_model = st.session_state.get("selected_model", "openai/gpt-oss-20b").split("/")[-1]
     with top_col1:
-        cur_db = re.sub(r"^[^\w]+", "", st.session_state.get("db_type") or "No database")
-        cur_model = st.session_state.get("selected_model", "openai/gpt-oss-20b").split("/")[-1]
-        st.markdown(f'<div class="status-line"><span class="db-badge">{cur_db}</span><span class="model-badge">{cur_model}</span></div>', unsafe_allow_html=True)
-    
+        st.markdown('<div class="topbar"><div class="logo">Q</div>QueryAI</div>', unsafe_allow_html=True)
     with top_col2:
-        btn_c1, btn_c2 = st.columns([1, 1])
-        with btn_c1:
-            with st.popover("Schema"):
-                if st.session_state.db:
-                    st.write("**Active Tables:**")
-                    st.write(st.session_state.db.get_usable_table_names())
-                else:
-                    st.write("No database connected.")
-        with btn_c2:
-            if st.button("Clear chat", use_container_width=True):
-                reset_chat()
+        st.markdown(f'<div class="status-line"><span class="db-badge">{cur_db}</span><span class="model-badge">{cur_model}</span></div>', unsafe_allow_html=True)
+    with top_col3:
+        with st.popover("Schema"):
+            if st.session_state.db:
+                st.write("**Active tables:**")
+                st.write(st.session_state.db.get_usable_table_names())
+            else:
+                st.write("No database connected.")
+    with top_col4:
+        if st.button("Clear chat", use_container_width=True):
+            reset_chat()
 
-    st.markdown("<hr style='margin:14px 0 0; border:none; border-top:2px solid #0e1a2b;'>", unsafe_allow_html=True)
+    st.markdown("<hr style='margin:8px 0 0; border:none; border-top:1px solid #e3e8f0;'>", unsafe_allow_html=True)
 
     # Empty State: Dynamic Suggestions Based on Active Data Source!
     if not st.session_state.chat_history:
         current_db_id = st.session_state.get("current_db", "student_db")
         source_mode = st.session_state.get("source_mode", "")
         
-        demo_q, demo_sql = {
-            "student_db": ("Which students scored above 90 in Machine Learning?", "<mark>SELECT</mark> s.name <mark>FROM</mark> students s\n<mark>JOIN</mark> marks m <mark>ON</mark> m.student_id = s.id\n<mark>JOIN</mark> courses c <mark>ON</mark> c.id = m.course_id\n<mark>WHERE</mark> c.name = 'Machine Learning' <mark>AND</mark> m.score &gt; 90;"),
-            "clothing": ("Which brand offers the highest discount?", "<mark>SELECT</mark> t.brand, <mark>MAX</mark>(d.pct_discount)\n<mark>FROM</mark> t_shirts t <mark>JOIN</mark> discounts d\n  <mark>ON</mark> d.t_shirt_id = t.t_shirt_id\n<mark>GROUP BY</mark> t.brand <mark>ORDER BY</mark> 2 <mark>DESC</mark> <mark>LIMIT</mark> 1;"),
-        }.get(current_db_id, ("How many rows are in this table?", "<mark>SELECT</mark> <mark>COUNT</mark>(*) <mark>FROM</mark> your_table;"))
+        demo = {
+            "student_db": ("Which students scored above 90 in Machine Learning?", "<b>SELECT</b> s.name, m.score\n<b>FROM</b> students s\n<b>JOIN</b> marks m <b>ON</b> m.student_id = s.id\n<b>JOIN</b> courses c <b>ON</b> c.id = m.course_id\n<b>WHERE</b> c.name = 'Machine Learning' <b>AND</b> m.score &gt; 90;", [("Ananya R.", "96"), ("Karthik S.", "93"), ("Meera P.", "91")], ("Student", "Score")),
+            "clothing": ("Which brand offers the highest discount?", "<b>SELECT</b> t.brand, <b>MAX</b>(d.pct_discount)\n<b>FROM</b> t_shirts t <b>JOIN</b> discounts d\n  <b>ON</b> d.t_shirt_id = t.t_shirt_id\n<b>GROUP BY</b> t.brand <b>ORDER BY</b> 2 <b>DESC</b> <b>LIMIT</b> 1;", [("Nike", "30%")], ("Brand", "Max discount")),
+        }.get(current_db_id, ("How many rows are in this table?", "<b>SELECT</b> <b>COUNT</b>(*) <b>FROM</b> your_table;", [("1,240", "")], ("Rows", "")))
+        dq, dsql, drows, dcols = demo
+        rows_html = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in drows)
+        head_html = f"<th>{dcols[0]}</th><th>{dcols[1]}</th>"
         st.markdown(f"""
         <div class="hero">
-            <h1>Ask your data a question.</h1>
-            <p>Type it the way you would say it. QueryAI writes the SQL, runs it, and shows you both the query and the answer.</p>
-            <div class="xlate"><div class="q">{demo_q}</div><div class="sql">{demo_sql}</div></div>
-            <div class="ask-label">Or start with one of these</div>
+            <h1>Get answers from your database without writing SQL.</h1>
+            <p>Ask in plain English. QueryAI writes the query, runs it on your data, and returns the result with the SQL so you can check it.</p>
+            <div class="pills"><span class="pill">Works with SQLite, CSV and MySQL</span><span class="pill">Charts on request</span><span class="pill">Voice questions</span></div>
+            <div class="window">
+                <div class="win-bar"><i></i><i></i><i></i><span>Example question</span></div>
+                <div class="win-body">
+                    <div class="bubble-row"><div class="bubble">{dq}</div></div>
+                    <div class="sqlbox">{dsql}</div>
+                    <table class="restable"><tr>{head_html}</tr>{rows_html}</table>
+                </div>
+            </div>
+            <div class="section-h">Try a sample question</div>
+            <div class="section-s">Pick one to run it on the connected database.</div>
         </div>
         """, unsafe_allow_html=True)
 
         starters = st.container(key="starters")
-        card_c1 = card_c2 = starters
+        with starters:
+            card_c1, card_c2 = st.columns(2)
         
         # 1. STUDENT DB SUGGESTIONS
         if "Student" in source_mode or current_db_id == "student_db":
@@ -456,6 +484,16 @@ def render_main():
                 if st.button("**Inspect Table Row Counts**\n\n*Count total records in the primary table*", use_container_width=True):
                     process_user_prompt("Count the total records in each table.")
     
+        st.markdown("""
+        <div class="section-h">Built for checking, not guessing</div>
+        <div class="section-s">Every answer shows the query behind it.</div>
+        <div class="features">
+            <div class="feat"><div class="ic">1</div><h4>Ask in plain English</h4><p>Describe what you want to know. No table names or joins required.</p></div>
+            <div class="feat"><div class="ic">2</div><h4>See the SQL</h4><p>The generated query is shown with every answer so you can review it before you rely on it.</p></div>
+            <div class="feat"><div class="ic">3</div><h4>Chart the result</h4><p>Add "as a bar chart" or "as a pie chart" to your question to get a chart.</p></div>
+        </div>
+        """, unsafe_allow_html=True)
+
     else:
         # Render Chat Stream
         for i, message in enumerate(st.session_state.chat_history):
